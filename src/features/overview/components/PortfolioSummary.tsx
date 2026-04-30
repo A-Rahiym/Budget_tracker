@@ -58,6 +58,7 @@ const styles = StyleSheet.create({
     borderRadius: 999,
     paddingHorizontal: Spacing.two,
     paddingVertical: Spacing.half,
+    margin: Spacing.half,
   },
   pillText: {
     color: Colors.success,
@@ -67,7 +68,7 @@ const styles = StyleSheet.create({
   balance: {
     color: Colors.textInverted,
     fontWeight: '700',
-    fontSize: 38,
+    fontSize: 32,
   },
   subtle: {
     color: '#B8CAE9',

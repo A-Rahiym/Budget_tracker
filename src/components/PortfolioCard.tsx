@@ -82,7 +82,7 @@ const styles = StyleSheet.create({
 
   title: {
     color: Colors.textInverted,
-    fontSize: 12,
+    fontSize: 10,
     letterSpacing: 1,
     fontWeight: "600",
     opacity: 0.9,
@@ -103,8 +103,8 @@ const styles = StyleSheet.create({
 
   value: {
     color: Colors.textInverted,
-    fontSize: 12,
-    fontWeight: "700",
+    fontSize: 9,
+    fontWeight: "300",
     marginTop: Spacing.three,
   },
 

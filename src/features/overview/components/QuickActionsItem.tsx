@@ -7,16 +7,16 @@ import { Colors } from "@/constants/theme";
 
 interface ItemProp{
     icon: string
-    index: number
+    issuccess?: boolean
 }
 
 
-export default function QuickActionsItem(  {icon , index} : ItemProp ) {
+export default function QuickActionsItem(  {icon , issuccess} : ItemProp ) {
     return (
         <Pressable
-            key={`${icon}-${index}`}
-            style={[styles.item, index >= 2 && styles.itemSuccess]}>
-            <ThemedText style={[styles.icon, index >= 2 && styles.iconSuccess]}>{icon}</ThemedText>
+            key={`${icon}-${issuccess}`}
+            style={[styles.item, issuccess && styles.itemSuccess]}>
+            <ThemedText style={[styles.icon, issuccess && styles.iconSuccess]}>{icon}</ThemedText>
         </Pressable>
     )
 }

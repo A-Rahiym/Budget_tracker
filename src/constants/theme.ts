@@ -1,13 +1,15 @@
 import { Platform } from 'react-native';
 
 export const Colors = {
-	background: '#F5F7FB',
-	surface: '#FFFFFF',
+	background: '#F7F9FB',
+	surface: '#F2F4F6',
+    tetiary: '#FFFFFF',
 	text: '#101828',
 	textSecondary: '#667085',
 	textInverted: '#FFFFFF',
-	brandBlue: '#2459FF',
-	brandBlueLight: '#EAF1FF',
+	brandBlue: '#0047AB',
+	brandBlueLight: '#0049A0',
+
 	brandBlueTransparent: 'rgba(36, 89, 255, 0.12)',
 	success: '#16A34A',
 	destructive: '#D92D20',

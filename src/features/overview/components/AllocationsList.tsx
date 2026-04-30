@@ -5,18 +5,17 @@ import { ThemedText } from '@/components/themed-text';
 import { OverviewBudgetCard } from '@/features/overview/hooks/useOverviewData';
 import { AllocationCard } from './AllocationCard';
 
-type AllocationsSectionProps = {
+type AllocationsListProps = {
   budgets: OverviewBudgetCard[];
 };
 
-export function AllocationsSection({ budgets }: AllocationsSectionProps) {
+export function AllocationsList({ budgets }: AllocationsListProps) {
   return (
     <View style={styles.wrap}>
       <View style={styles.header}>
         <ThemedText style={styles.title}>Allocations</ThemedText>
         <ThemedText style={styles.action}>View All</ThemedText>
       </View>
-
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
@@ -44,9 +43,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    marginVertical: Spacing.four,
+    marginHorizontal: Spacing.two,
   },
   title: {
-    fontSize: 28,
+    fontSize: 18,
     fontWeight: '700',
     color: Colors.text,
   },

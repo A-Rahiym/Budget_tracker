@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 
-import { Colors, Spacing } from '@/constants/theme';
 import { ThemedText } from '@/components/themed-text';
+import { Colors, Spacing } from '@/constants/theme';
 
 type AllocationCardProps = {
   title: string;
@@ -12,6 +12,8 @@ type AllocationCardProps = {
 };
 
 export function AllocationCard({ title, amount, left, progress, isCritical }: AllocationCardProps) {
+  const clampedProgress = Math.min(progress, 100);
+
   return (
     <View style={styles.card}>
       <View style={styles.iconWrap}>
@@ -19,25 +21,28 @@ export function AllocationCard({ title, amount, left, progress, isCritical }: Al
       </View>
       <ThemedText style={styles.title}>{title}</ThemedText>
       <ThemedText style={styles.amount}>${Math.round(amount)}</ThemedText>
+      <ThemedText style={[styles.percent, isCritical && styles.criticalText]}>
+        {Math.round(clampedProgress)}% used
+      </ThemedText>
       <View style={styles.track}>
         <View
           style={[
             styles.progress,
-            { width: `${Math.min(progress, 100)}%` },
+            { width: `${clampedProgress}%` },
             isCritical && styles.criticalProgress,
           ]}
         />
       </View>
-      <ThemedText style={[styles.left, isCritical && styles.criticalText]}>${Math.round(left)} LEFT</ThemedText>
+      <ThemedText style={[styles.left, isCritical && styles.criticalText]}>${left.toFixed(2)} LEFT</ThemedText>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   card: {
-    width: 122,
+    width: 180,
     backgroundColor: Colors.surface,
-    borderRadius: 16,
+    borderRadius: 24,
     padding: Spacing.three,
     gap: Spacing.one,
   },
@@ -61,6 +66,11 @@ const styles = StyleSheet.create({
   amount: {
     color: Colors.brandBlue,
     fontSize: 29,
+    fontWeight: '700',
+  },
+  percent: {
+    color: Colors.textSecondary,
+    fontSize: 12,
     fontWeight: '700',
   },
   track: {

@@ -58,7 +58,7 @@ export const useOverviewData = () => {
       title: categoryNameById.get(budget.categoryId) ?? 'Uncategorized',
       amount: progress.spent,
       limit: budget.limit,
-      left: Math.max(0, progress.reItemPropmaining),
+      left: Math.max(0, progress.remaining),
       progress: progress.percentage,
       isCritical: progress.remaining < budget.limit * 0.2,
     };
