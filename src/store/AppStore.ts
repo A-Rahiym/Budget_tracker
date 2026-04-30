@@ -4,6 +4,13 @@ import type { Budget } from '@/types/budget';
 import type { Category } from '@/types/category';
 import type { RecurringRule } from '@/types/recurring';
 
+import {
+    placeholderBudgets,
+    placeholderCategories,
+    placeholderRecurringRules,
+    placeholderTransactions,
+} from '@/data/placeholder';
+
 interface AppState {
     transactions: Transaction[];
     budgets: Budget[];
@@ -15,6 +22,7 @@ interface AppState {
     addBudget: (b: Budget) => void;
     addCategory: (c: Category) => void;
     addRecurring: (r: RecurringRule) => void;
+    loadPlaceholderData: () => void;
 }
 
 export const useAppStore = create<AppState>((set, get) => ({
@@ -39,5 +47,13 @@ export const useAppStore = create<AppState>((set, get) => ({
     addRecurring: (r) => {
         const currentRules = get().recurringRules;
         set({ recurringRules: [r, ...currentRules] });
+    },
+    loadPlaceholderData: () => {
+        set({
+            transactions: placeholderTransactions,
+            budgets: placeholderBudgets,
+            categories: placeholderCategories,
+            recurringRules: placeholderRecurringRules,
+        });
     },
     }))

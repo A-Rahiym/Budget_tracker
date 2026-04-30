@@ -1,67 +1,39 @@
-import '@/global.css';
 import { Platform } from 'react-native';
 
-/**
- * Sovereign Ledger Unified Theme
- * Extracted from dashboard mobile overview.
- */
 export const Colors = {
-  // Brand Identity
-  brandBlue: '#0047AB',        // Main portfolio card background
-  brandBlueLight: '#1A56B1',   // Gradient / Withdraw button
-  brandBlueTransparent: 'rgba(0, 71, 171, 0.1)', // Icon backgrounds
-
-  // Layout & Surfaces
-  background: '#F7F8FA',       // Overall screen background
-  backgroundElement: '#E1E4E8', // Secondary surfaces (e.g., progress bars, dividers)
-  surface: '#FFFFFF',          // Card backgrounds (Allocations, Trend, Ledger)
-  
-  // Text
-  text: '#09090B',             // Primary headings and amounts
-  textSecondary: '#6B7280',    // Muted labels (e.g., "Market valuation", "W1, W2")
-  textInverted: '#FFFFFF',     // Text on brandBlue (Portfolio balance)
-
-  // Status & Semantics
-  success: '#27AE60',          // Positive trends (+12.5%) and Payouts
-  destructive: '#C0392B',      // Over-budget alerts and Expenses
-  neutral: '#E1E4E8',          // Progress bar tracks and dividers
-
-  // Navigation
-  navActive: '#0047AB',        // Selected tab icon/label
-  navInactive: '#6B7280',      // Inactive tab icon/label
+	background: '#F5F7FB',
+	surface: '#FFFFFF',
+	text: '#101828',
+	textSecondary: '#667085',
+	textInverted: '#FFFFFF',
+	brandBlue: '#2459FF',
+	brandBlueLight: '#EAF1FF',
+	brandBlueTransparent: 'rgba(36, 89, 255, 0.12)',
+	success: '#16A34A',
+	destructive: '#D92D20',
+	neutral: '#E4E7EC',
+	navActive: '#2459FF',
+	navInactive: '#98A2B3',
 } as const;
-
-export const Fonts = Platform.select({
-  ios: {
-    sans: 'system-ui',
-    serif: 'ui-serif',
-    rounded: 'ui-rounded', // Best match for the "Sovereign Ledger" headers
-    mono: 'ui-monospace',
-  },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
-  },
-  web: {
-    sans: 'var(--font-display)',
-    serif: 'var(--font-serif)',
-    rounded: 'var(--font-rounded)',
-    mono: 'var(--font-mono)',
-  },
-});
-
 
 export const Spacing = {
-  half: 2,
-  one: 4,
-  two: 8,
-  three: 16,
-  four: 24,
-  five: 32,
-  six: 64,
+	half: 4,
+	one: 8,
+	two: 12,
+	three: 16,
+	four: 20,
+	five: 24,
+	six: 32,
 } as const;
 
-export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
-export const MaxContentWidth = 800;
+export const Fonts = {
+	mono: Platform.select({
+		ios: 'Menlo',
+		android: 'monospace',
+		default: 'monospace',
+	}),
+} as const;
+
+export const MaxContentWidth = 480;
+
+export type ThemeColor = keyof typeof Colors;
