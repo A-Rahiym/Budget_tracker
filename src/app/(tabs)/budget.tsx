@@ -1,17 +1,17 @@
-import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { Header } from '@/components/header';
-import { useBudgetData } from '@/features/budget/hooks/useBudgetData';
-import { BudgetCard } from '@/features/budget/compoents/BudgetCard';
 import { ThemedText } from '@/components/themed-text';
 import { Colors, MaxContentWidth, Spacing } from '@/constants/theme';
-import { getBudgetProgress } from '@/entities/budget/selector';
-import { useAppStore } from '@/store/AppStore';
+import { BudgetCard } from '@/features/budget/compoents/BudgetCard';
+import { CategoryItem } from '@/features/budget/compoents/CategoryItem';
+import { useBudgetData } from '@/features/budget/hooks/useBudgetData';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const formatCurrency = (value: number) =>
     value.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 export default function BudgetScreen() {
+
     const {
         budgetCards,
         totalLimit,
@@ -19,7 +19,10 @@ export default function BudgetScreen() {
         totalRemaining,
         totalProgress,
         isOnTrack,
+        categoryTiles,
+        getCategoryIcon
     } = useBudgetData();
+
 
     return (
         <SafeAreaView style={styles.safeArea}>
@@ -50,7 +53,31 @@ export default function BudgetScreen() {
                 </View>
 
                 <View style={styles.sectionHeader}>
-                    <ThemedText style={styles.sectionTitle}>Budgets</ThemedText>
+                    <ThemedText style={styles.sectionTitle}>Category</ThemedText>
+                    <ThemedText style={styles.sectionAction}>View all</ThemedText>
+                </View>
+
+                <View style={styles.categoryPanel}>
+                    <ScrollView
+                        horizontal
+                        showsHorizontalScrollIndicator={false}
+                        contentContainerStyle={styles.categoryScrollContent}>
+                        {categoryTiles.map((category, index) => (
+                            <CategoryItem
+                                key={category.id}
+                                name={category.name}
+                                icon={getCategoryIcon(category.name)}
+                                isSelected={index === 0}
+                            />
+                        ))}
+                        <CategoryItem name="New" icon="+" isAddNew />
+                    </ScrollView>
+                </View>
+                <Pressable style={styles.cta}>
+                    <ThemedText style={styles.ctaText}>+ Add New Category</ThemedText>
+                </Pressable>
+                <View style={styles.sectionHeader}>
+                    <ThemedText style={styles.sectionTitle}>Categories</ThemedText>
                     <ThemedText style={styles.sectionAction}>View all</ThemedText>
                 </View>
 
@@ -61,14 +88,11 @@ export default function BudgetScreen() {
                         ))}
                     </View>
                 </View>
-
-                <Pressable style={styles.cta}>
-                    <ThemedText style={styles.ctaText}>+ Add New Budget</ThemedText>
-                </Pressable>
             </ScrollView>
         </SafeAreaView>
     );
 }
+
 
 const styles = StyleSheet.create({
     safeArea: {
@@ -206,8 +230,9 @@ const styles = StyleSheet.create({
         marginTop: Spacing.one,
     },
     sectionTitle: {
-        fontSize: 22,
+        fontSize: 12,
         fontWeight: '700',
+        textTransform: 'uppercase',
         color: Colors.text,
     },
     sectionAction: {
@@ -218,6 +243,13 @@ const styles = StyleSheet.create({
     },
     cardsWrap: {
         gap: Spacing.three,
+    },
+    categoryPanel: {
+        padding: Spacing.three,
+    },
+    categoryScrollContent: {
+        gap: Spacing.two,
+        paddingRight: Spacing.two,
     },
     cta: {
         marginTop: Spacing.four,
