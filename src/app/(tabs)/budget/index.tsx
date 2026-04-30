@@ -6,6 +6,7 @@ import { CategoryItem } from '@/features/budget/compoents/CategoryItem';
 import { useBudgetData } from '@/features/budget/hooks/useBudgetData';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { router } from 'expo-router';
 
 const formatCurrency = (value: number) =>
     value.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -54,7 +55,9 @@ export default function BudgetScreen() {
 
                 <View style={styles.sectionHeader}>
                     <ThemedText style={styles.sectionTitle}>Category</ThemedText>
-                    <ThemedText style={styles.sectionAction}>View all</ThemedText>
+                    <Pressable>
+                        <ThemedText style={styles.sectionAction}>View all</ThemedText>
+                    </Pressable>
                 </View>
 
                 <View style={styles.categoryPanel}>
@@ -73,12 +76,20 @@ export default function BudgetScreen() {
                         <CategoryItem name="New" icon="+" isAddNew />
                     </ScrollView>
                 </View>
-                <Pressable style={styles.cta}>
+                <Pressable style={styles.cta}
+                >
                     <ThemedText style={styles.ctaText}>+ Add New Category</ThemedText>
                 </Pressable>
                 <View style={styles.sectionHeader}>
                     <ThemedText style={styles.sectionTitle}>Categories</ThemedText>
-                    <ThemedText style={styles.sectionAction}>View all</ThemedText>
+                    <Pressable
+                    >
+                        <ThemedText style={styles.sectionAction}
+                        >
+                            View all
+                        </ThemedText>
+                    </Pressable>
+
                 </View>
 
                 <View style={styles.cardsWrap}>

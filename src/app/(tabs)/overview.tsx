@@ -10,10 +10,6 @@ import { SavingsBreakdown } from '@/features/overview/components/SavingsBreakdow
 import { SpendingTrend } from '@/features/overview/components/SpendingTrend';
 import { useOverviewData } from '@/features/overview/hooks/useOverviewData';
 import QuickActionsItem from '@/features/overview/components/QuickActionsItem';
-
-
-
-
 export default function OverviewScreen() {
   const {
     balance,
@@ -26,15 +22,15 @@ export default function OverviewScreen() {
 
   return (
     <View style={styles.page}>
+      <Header />
       <SafeAreaView style={styles.safeArea}>
         <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-          <Header />
           <PortfolioSummary balance={balance} changePercent={portfolioChangePercent} />
-         <View style={styles.wrap}>
-              {ACTIONS.map((icon, index) => (
-                <QuickActionsItem key={`${icon}-${index}`} icon={icon} issuccess={index >= 2} />
-              ))} 
-            </View>
+          <View style={styles.wrap}>
+            {ACTIONS.map((icon, index) => (
+              <QuickActionsItem key={`${icon}-${index}`} icon={icon} issuccess={index >= 2} />
+            ))}
+          </View>
           <AllocationsList budgets={budgetCards} />
           <SpendingTrend points={trendPoints} />
           <SavingsBreakdown items={savings} />
@@ -89,5 +85,5 @@ const styles = StyleSheet.create({
   iconSuccess: {
     color: Colors.success,
   },
-  
+
 });
