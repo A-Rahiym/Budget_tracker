@@ -24,7 +24,7 @@ export default function AppTabs() {
       }}
     >
       {/* OVERVIEW */}
-      <NativeTabs.Trigger name="(tabs)/overview">
+      <NativeTabs.Trigger name="overview">
         <NativeTabs.Trigger.Icon
           src={require('@/assets/images/tabIcons/overview.png')}
         />
@@ -32,7 +32,7 @@ export default function AppTabs() {
       </NativeTabs.Trigger>
 
       {/* BUDGET */}
-      <NativeTabs.Trigger name="(tabs)/budget">
+      <NativeTabs.Trigger name="budget">
         <NativeTabs.Trigger.Icon
           src={require('@/assets/images/tabIcons/budget.png')}
         />
@@ -40,7 +40,7 @@ export default function AppTabs() {
       </NativeTabs.Trigger>
 
       {/* ASSETS */}
-      <NativeTabs.Trigger name="(tabs)/assets">
+      <NativeTabs.Trigger name="assets">
         <NativeTabs.Trigger.Icon
           src={require('@/assets/images/tabIcons/assets.png')}
         />
@@ -48,7 +48,7 @@ export default function AppTabs() {
       </NativeTabs.Trigger>
 
       {/* SETTINGS */}
-      <NativeTabs.Trigger name="(tabs)/settings">
+      <NativeTabs.Trigger name="settings">
         <NativeTabs.Trigger.Icon
           src={require('@/assets/images/tabIcons/settings.png')}
         />
