@@ -5,12 +5,39 @@ import { router } from 'expo-router';
 import { ThemedText } from '@/components/themed-text';
 import { Colors, Spacing } from '@/constants/theme';
 import { useState } from 'react';
+import { useAppStore } from '@/store/AppStore';
+
 
 export default function AddCategoryScreen() {
+
+  const addCategory = useAppStore(state => state.addCategory);
+  const addBudget = useAppStore(state => state.addBudget);
+  const categories = useAppStore(state => state.categories);
   const [name, setName] = useState('');
   const [notes, setNotes] = useState('');
   const [amount, setAmount] = useState('');
+  const [period, setPeriod] = useState<'weekly'|'monthly'> ('monthly');
+  const handleSave = () => {
+    if (!name || !amount) return;
 
+    addCategory({
+      id: Date.now().toString(),
+      name,
+      type: 'income',
+      isSystemCategory: false,
+    });
+
+    addBudget({
+      id: Date.now().toString(),
+      categoryId: Date.now().toString(),
+      limit: parseFloat(amount),
+      period: period as 'weekly' | 'monthly',
+      startDate: new Date().toISOString(),
+    });
+    console.log('Category added:', { name, notes, amount, period });
+    console.log('Current categories:', categories);
+    router.back();
+  }
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.header}>
@@ -52,7 +79,7 @@ export default function AddCategoryScreen() {
         </View>
       </View>
 
-      <Pressable style={styles.cta}>
+      <Pressable style={styles.cta} onPress={handleSave}>
         <ThemedText style={styles.ctaText}>Save Up!</ThemedText>
       </Pressable>
     </SafeAreaView>

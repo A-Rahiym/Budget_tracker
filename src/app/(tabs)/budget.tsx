@@ -73,16 +73,18 @@ export default function BudgetScreen() {
                                 isSelected={index === 0}
                             />
                         ))}
-                        <CategoryItem name="New" icon="+" isAddNew />
+                        <CategoryItem name="New" icon="+" isAddNew onPress={() => router.push("/budget/add-category")} />
                     </ScrollView>
                 </View>
                 <Pressable style={styles.cta}
+                onPress={() => router.push('/budget/add-category')}
                 >
                     <ThemedText style={styles.ctaText}>+ Add New Category</ThemedText>
                 </Pressable>
                 <View style={styles.sectionHeader}>
                     <ThemedText style={styles.sectionTitle}>Categories</ThemedText>
                     <Pressable
+                    onPress={() => router.push('/budget/categories')}
                     >
                         <ThemedText style={styles.sectionAction}
                         >

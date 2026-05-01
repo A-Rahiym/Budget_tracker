@@ -1,10 +1,10 @@
 import { useEffect } from 'react';
 
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
 import { useAppStore } from '@/store/AppStore';
+import { Stack } from 'expo-router';
 
-export default function TabLayout() {
+export default function RootLayout() {
   const loadPlaceholderData = useAppStore(state => state.loadPlaceholderData);
 
   useEffect(() => {
@@ -14,7 +14,9 @@ export default function TabLayout() {
   return (
     <>
       <AnimatedSplashOverlay />
-      <AppTabs />
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="(tabs)" />
+      </Stack>
     </>
   );
 }

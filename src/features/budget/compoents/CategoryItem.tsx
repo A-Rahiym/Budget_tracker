@@ -8,11 +8,12 @@ type CategoryItemProps = {
   icon: string;
   isAddNew?: boolean;
   isSelected?: boolean;
+  onPress?: () => void;
 };
 
-export function CategoryItem({ name, icon, isAddNew = false, isSelected = false }: CategoryItemProps) {
+export function CategoryItem({ name, icon, isAddNew = false, isSelected = false, onPress }: CategoryItemProps) {
   return (
-    <Pressable style={[styles.item, isSelected && styles.itemSelected, isAddNew && styles.itemAddNew]}>
+    <Pressable style={[styles.item, isSelected && styles.itemSelected, isAddNew && styles.itemAddNew]} onPress={onPress}>
       <View style={[styles.iconWrap, isSelected && styles.iconWrapSelected, isAddNew && styles.iconWrapAddNew]}>
         <ThemedText style={[styles.icon, isSelected && styles.iconSelected, isAddNew && styles.iconAddNew]}>
           {icon}
